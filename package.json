@@ -1,0 +1,75 @@
+{
+  "name": "dsh-go-workspace-files",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "工作区文件",
+      "en": "Workspace files"
+    },
+    "icon": "folder",
+    "capabilities": [
+      "files"
+    ],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "files-pill",
+          "label": {
+            "zh": "文件",
+            "en": "Files"
+          },
+          "icon": "folder",
+          "effect": {
+            "type": "open",
+            "page": "panel:files"
+          }
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "files-tool",
+          "label": {
+            "zh": "工作区",
+            "en": "Files"
+          },
+          "icon": "folder",
+          "panel": "files"
+        }
+      ],
+      "panels": [
+        {
+          "id": "files",
+          "title": {
+            "zh": "工作区文件",
+            "en": "Workspace files"
+          },
+          "icon": "folder",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ]
+    }
+  },
+  "description": "工作区文件面板：浏览、预览、选择、发送给当前对话模型、重命名、删除、新建文件夹、上传和下载工作区里的文件。",
+  "license": "MIT",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ]
+}
